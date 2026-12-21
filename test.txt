@@ -1,7 +1,7 @@
 GraphicsPipeline::GraphicsPipeline(VkDevice Device,                                   GLFWwindow* pWindow, VkRenderPass RenderPass,								   VkShaderModule vs, VkShaderModule fs,								   const SimpleMesh* pMesh,								   int NumImages,								   std::vector<BufferAndMemory>& UniformBuffers,								   int UniformDataSize,								   bool DepthEnabled)
 
 index:                    41
-range(len(mystring)):     range(0, 355)
+range(len(myString)):     range(0, 355)
 ord(myString[index + 2]): 32
 
 GraphicsPipeline::GraphicsPipeline(VkDevice Device,                                   GLFWwindow* pWindow, VkRenderPass RenderPass,								   VkShaderModule vs, VkShaderModule fs,								   const SimpleMesh* pMesh,								   int NumImages,								   std::vector<BufferAndMemory>& UniformBuffers,								   int UniformDataSize,								   bool DepthEnabled)
@@ -9,7 +9,7 @@ GraphicsPipeline::GraphicsPipeline(VkDevice Device,                             
 3
 
 index:                    49
-range(len(mystring)):     range(0, 355)
+range(len(myString)):     range(0, 355)
 ord(myString[index + 2]): 32
 
 GraphicsPipeline::GraphicsPipeline(VkDevice Device,                                   GLFWwindow* pWindow, VkRenderPass RenderPass,								   VkShaderModule vs, VkShaderModule fs,								   const SimpleMesh* pMesh,								   int NumImages,								   std::vector<BufferAndMemory>& UniformBuffers,								   int UniformDataSize,								   bool DepthEnabled)
@@ -24,7 +24,7 @@ GraphicsPipeline::GraphicsPipeline(VkDevice Device,                             
 10
 
 index:                    50
-range(len(mystring)):     range(0, 327)
+range(len(myString)):     range(0, 327)
 ord(myString[index + 2]): 32
 
 GraphicsPipeline::GraphicsPipeline(VkDevice Device,       GLFWwindow* pWindow, VkRenderPass RenderPass,								   VkShaderModule vs, VkShaderModule fs,								   const SimpleMesh* pMesh,								   int NumImages,								   std::vector<BufferAndMemory>& UniformBuffers,								   int UniformDataSize,								   bool DepthEnabled)
@@ -34,7 +34,7 @@ GraphicsPipeline::GraphicsPipeline(VkDevice Device,       GLFWwindow* pWindow, V
 5
 
 index:                    51
-range(len(mystring)):     range(0, 324)
+range(len(myString)):     range(0, 324)
 ord(myString[index + 2]): 32
 
 GraphicsPipeline::GraphicsPipeline(VkDevice Device,    GLFWwindow* pWindow, VkRenderPass RenderPass,								   VkShaderModule vs, VkShaderModule fs,								   const SimpleMesh* pMesh,								   int NumImages,								   std::vector<BufferAndMemory>& UniformBuffers,								   int UniformDataSize,								   bool DepthEnabled)
@@ -43,7 +43,7 @@ GraphicsPipeline::GraphicsPipeline(VkDevice Device,    GLFWwindow* pWindow, VkRe
 4
 
 index:                    63
-range(len(mystring)):     range(0, 323)
+range(len(myString)):     range(0, 323)
 ord(myString[index + 2]): 32
 
 GraphicsPipeline::GraphicsPipeline(VkDevice Device,   GLFWwindow* pWindow, VkRenderPass RenderPass,								   VkShaderModule vs, VkShaderModule fs,								   const SimpleMesh* pMesh,								   int NumImages,								   std::vector<BufferAndMemory>& UniformBuffers,								   int UniformDataSize,								   bool DepthEnabled)
@@ -51,7 +51,7 @@ GraphicsPipeline::GraphicsPipeline(VkDevice Device,   GLFWwindow* pWindow, VkRen
 3
 
 index:                    72
-range(len(mystring)):     range(0, 323)
+range(len(myString)):     range(0, 323)
 ord(myString[index + 2]): 32
 
 GraphicsPipeline::GraphicsPipeline(VkDevice Device,   GLFWwindow* pWindow, VkRenderPass RenderPass,								   VkShaderModule vs, VkShaderModule fs,								   const SimpleMesh* pMesh,								   int NumImages,								   std::vector<BufferAndMemory>& UniformBuffers,								   int UniformDataSize,								   bool DepthEnabled)
@@ -59,7 +59,7 @@ GraphicsPipeline::GraphicsPipeline(VkDevice Device,   GLFWwindow* pWindow, VkRen
 3
 
 index:                    85
-range(len(mystring)):     range(0, 323)
+range(len(myString)):     range(0, 323)
 ord(myString[index + 2]): 32
 
 GraphicsPipeline::GraphicsPipeline(VkDevice Device,   GLFWwindow* pWindow, VkRenderPass RenderPass,								   VkShaderModule vs, VkShaderModule fs,								   const SimpleMesh* pMesh,								   int NumImages,								   std::vector<BufferAndMemory>& UniformBuffers,								   int UniformDataSize,								   bool DepthEnabled)
@@ -67,7 +67,7 @@ GraphicsPipeline::GraphicsPipeline(VkDevice Device,   GLFWwindow* pWindow, VkRen
 3
 
 index:                    97
-range(len(mystring)):     range(0, 323)
+range(len(myString)):     range(0, 323)
 ord(myString[index + 2]): 9
 
 GraphicsPipeline::GraphicsPipeline(VkDevice Device,   GLFWwindow* pWindow, VkRenderPass RenderPass,								   VkShaderModule vs, VkShaderModule fs,								   const SimpleMesh* pMesh,								   int NumImages,								   std::vector<BufferAndMemory>& UniformBuffers,								   int UniformDataSize,								   bool DepthEnabled)
@@ -79,7 +79,7 @@ GraphicsPipeline::GraphicsPipeline(VkDevice Device,   GLFWwindow* pWindow, VkRen
 7
 
 index:                    112
-range(len(mystring)):     range(0, 313)
+range(len(myString)):     range(0, 313)
 ord(myString[index + 2]): 32
 
 GraphicsPipeline::GraphicsPipeline(VkDevice Device,   GLFWwindow* pWindow, VkRenderPass RenderPass, VkShaderModule vs, VkShaderModule fs,								   const SimpleMesh* pMesh,								   int NumImages,								   std::vector<BufferAndMemory>& UniformBuffers,								   int UniformDataSize,								   bool DepthEnabled)
@@ -87,7 +87,7 @@ GraphicsPipeline::GraphicsPipeline(VkDevice Device,   GLFWwindow* pWindow, VkRen
 3
 
 index:                    116
-range(len(mystring)):     range(0, 313)
+range(len(myString)):     range(0, 313)
 ord(myString[index + 2]): 32
 
 GraphicsPipeline::GraphicsPipeline(VkDevice Device,   GLFWwindow* pWindow, VkRenderPass RenderPass, VkShaderModule vs, VkShaderModule fs,								   const SimpleMesh* pMesh,								   int NumImages,								   std::vector<BufferAndMemory>& UniformBuffers,								   int UniformDataSize,								   bool DepthEnabled)
@@ -95,7 +95,7 @@ GraphicsPipeline::GraphicsPipeline(VkDevice Device,   GLFWwindow* pWindow, VkRen
 3
 
 index:                    131
-range(len(mystring)):     range(0, 313)
+range(len(myString)):     range(0, 313)
 ord(myString[index + 2]): 32
 
 GraphicsPipeline::GraphicsPipeline(VkDevice Device,   GLFWwindow* pWindow, VkRenderPass RenderPass, VkShaderModule vs, VkShaderModule fs,								   const SimpleMesh* pMesh,								   int NumImages,								   std::vector<BufferAndMemory>& UniformBuffers,								   int UniformDataSize,								   bool DepthEnabled)
@@ -103,7 +103,7 @@ GraphicsPipeline::GraphicsPipeline(VkDevice Device,   GLFWwindow* pWindow, VkRen
 3
 
 index:                    135
-range(len(mystring)):     range(0, 313)
+range(len(myString)):     range(0, 313)
 ord(myString[index + 2]): 9
 
 GraphicsPipeline::GraphicsPipeline(VkDevice Device,   GLFWwindow* pWindow, VkRenderPass RenderPass, VkShaderModule vs, VkShaderModule fs,								   const SimpleMesh* pMesh,								   int NumImages,								   std::vector<BufferAndMemory>& UniformBuffers,								   int UniformDataSize,								   bool DepthEnabled)
@@ -115,7 +115,7 @@ GraphicsPipeline::GraphicsPipeline(VkDevice Device,   GLFWwindow* pWindow, VkRen
 7
 
 index:                    141
-range(len(mystring)):     range(0, 303)
+range(len(myString)):     range(0, 303)
 ord(myString[index + 2]): 32
 
 GraphicsPipeline::GraphicsPipeline(VkDevice Device,   GLFWwindow* pWindow, VkRenderPass RenderPass, VkShaderModule vs, VkShaderModule fs, const SimpleMesh* pMesh,								   int NumImages,								   std::vector<BufferAndMemory>& UniformBuffers,								   int UniformDataSize,								   bool DepthEnabled)
@@ -123,7 +123,7 @@ GraphicsPipeline::GraphicsPipeline(VkDevice Device,   GLFWwindow* pWindow, VkRen
 3
 
 index:                    153
-range(len(mystring)):     range(0, 303)
+range(len(myString)):     range(0, 303)
 ord(myString[index + 2]): 32
 
 GraphicsPipeline::GraphicsPipeline(VkDevice Device,   GLFWwindow* pWindow, VkRenderPass RenderPass, VkShaderModule vs, VkShaderModule fs, const SimpleMesh* pMesh,								   int NumImages,								   std::vector<BufferAndMemory>& UniformBuffers,								   int UniformDataSize,								   bool DepthEnabled)
@@ -131,7 +131,7 @@ GraphicsPipeline::GraphicsPipeline(VkDevice Device,   GLFWwindow* pWindow, VkRen
 3
 
 index:                    160
-range(len(mystring)):     range(0, 303)
+range(len(myString)):     range(0, 303)
 ord(myString[index + 2]): 9
 
 GraphicsPipeline::GraphicsPipeline(VkDevice Device,   GLFWwindow* pWindow, VkRenderPass RenderPass, VkShaderModule vs, VkShaderModule fs, const SimpleMesh* pMesh,								   int NumImages,								   std::vector<BufferAndMemory>& UniformBuffers,								   int UniformDataSize,								   bool DepthEnabled)
@@ -143,7 +143,7 @@ GraphicsPipeline::GraphicsPipeline(VkDevice Device,   GLFWwindow* pWindow, VkRen
 7
 
 index:                    164
-range(len(mystring)):     range(0, 293)
+range(len(myString)):     range(0, 293)
 ord(myString[index + 2]): 32
 
 GraphicsPipeline::GraphicsPipeline(VkDevice Device,   GLFWwindow* pWindow, VkRenderPass RenderPass, VkShaderModule vs, VkShaderModule fs, const SimpleMesh* pMesh, int NumImages,								   std::vector<BufferAndMemory>& UniformBuffers,								   int UniformDataSize,								   bool DepthEnabled)
@@ -151,7 +151,7 @@ GraphicsPipeline::GraphicsPipeline(VkDevice Device,   GLFWwindow* pWindow, VkRen
 3
 
 index:                    175
-range(len(mystring)):     range(0, 293)
+range(len(myString)):     range(0, 293)
 ord(myString[index + 2]): 9
 
 GraphicsPipeline::GraphicsPipeline(VkDevice Device,   GLFWwindow* pWindow, VkRenderPass RenderPass, VkShaderModule vs, VkShaderModule fs, const SimpleMesh* pMesh, int NumImages,								   std::vector<BufferAndMemory>& UniformBuffers,								   int UniformDataSize,								   bool DepthEnabled)
@@ -163,7 +163,7 @@ GraphicsPipeline::GraphicsPipeline(VkDevice Device,   GLFWwindow* pWindow, VkRen
 7
 
 index:                    205
-range(len(mystring)):     range(0, 283)
+range(len(myString)):     range(0, 283)
 ord(myString[index + 2]): 32
 
 GraphicsPipeline::GraphicsPipeline(VkDevice Device,   GLFWwindow* pWindow, VkRenderPass RenderPass, VkShaderModule vs, VkShaderModule fs, const SimpleMesh* pMesh, int NumImages, std::vector<BufferAndMemory>& UniformBuffers,								   int UniformDataSize,								   bool DepthEnabled)
@@ -171,7 +171,7 @@ GraphicsPipeline::GraphicsPipeline(VkDevice Device,   GLFWwindow* pWindow, VkRen
 3
 
 index:                    221
-range(len(mystring)):     range(0, 283)
+range(len(myString)):     range(0, 283)
 ord(myString[index + 2]): 9
 
 GraphicsPipeline::GraphicsPipeline(VkDevice Device,   GLFWwindow* pWindow, VkRenderPass RenderPass, VkShaderModule vs, VkShaderModule fs, const SimpleMesh* pMesh, int NumImages, std::vector<BufferAndMemory>& UniformBuffers,								   int UniformDataSize,								   bool DepthEnabled)
@@ -183,7 +183,7 @@ GraphicsPipeline::GraphicsPipeline(VkDevice Device,   GLFWwindow* pWindow, VkRen
 7
 
 index:                    225
-range(len(mystring)):     range(0, 273)
+range(len(myString)):     range(0, 273)
 ord(myString[index + 2]): 32
 
 GraphicsPipeline::GraphicsPipeline(VkDevice Device,   GLFWwindow* pWindow, VkRenderPass RenderPass, VkShaderModule vs, VkShaderModule fs, const SimpleMesh* pMesh, int NumImages, std::vector<BufferAndMemory>& UniformBuffers, int UniformDataSize,								   bool DepthEnabled)
@@ -191,7 +191,7 @@ GraphicsPipeline::GraphicsPipeline(VkDevice Device,   GLFWwindow* pWindow, VkRen
 3
 
 index:                    242
-range(len(mystring)):     range(0, 273)
+range(len(myString)):     range(0, 273)
 ord(myString[index + 2]): 9
 
 GraphicsPipeline::GraphicsPipeline(VkDevice Device,   GLFWwindow* pWindow, VkRenderPass RenderPass, VkShaderModule vs, VkShaderModule fs, const SimpleMesh* pMesh, int NumImages, std::vector<BufferAndMemory>& UniformBuffers, int UniformDataSize,								   bool DepthEnabled)
@@ -203,3 +203,64 @@ GraphicsPipeline::GraphicsPipeline(VkDevice Device,   GLFWwindow* pWindow, VkRen
 7
 8
 GraphicsPipeline::GraphicsPipeline(VkDevice Device,   GLFWwindow* pWindow, VkRenderPass RenderPass, VkShaderModule vs, VkShaderModule fs, const SimpleMesh* pMesh, int NumImages, std::vector<BufferAndMemory>& UniformBuffers, int UniformDataSize, DepthEnabled)
+
+index:                                 34
+range(len(functionDeclarationString)): range(0, 355)
+ord(functionDeclarationString[index]): 40
+
+
+index:                                 51
+range(len(functionDeclarationString)): range(0, 356)
+ord(functionDeclarationString[index]): 44
+
+
+index:                                 107
+range(len(functionDeclarationString)): range(0, 357)
+ord(functionDeclarationString[index]): 44
+
+
+index:                                 133
+range(len(functionDeclarationString)): range(0, 358)
+ord(functionDeclarationString[index]): 44
+
+
+index:                                 163
+range(len(functionDeclarationString)): range(0, 359)
+ord(functionDeclarationString[index]): 44
+
+
+index:                                 183
+range(len(functionDeclarationString)): range(0, 360)
+ord(functionDeclarationString[index]): 44
+
+
+index:                                 219
+range(len(functionDeclarationString)): range(0, 361)
+ord(functionDeclarationString[index]): 44
+
+
+index:                                 245
+range(len(functionDeclarationString)): range(0, 362)
+ord(functionDeclarationString[index]): 44
+
+
+index:                                 302
+range(len(functionDeclarationString)): range(0, 363)
+ord(functionDeclarationString[index]): 44
+
+
+index:                                 334
+range(len(functionDeclarationString)): range(0, 364)
+ord(functionDeclarationString[index]): 44
+
+GraphicsPipeline::GraphicsPipeline(
+VkDevice Device,
+                                   GLFWwindow* pWindow,
+ VkRenderPass RenderPass,
+								   VkShaderModule vs,
+ VkShaderModule fs,
+								   const SimpleMesh* pMesh,
+								   int NumImages,
+								   std::vector<BufferAndMemory>& UniformBuffers,
+								   int UniformDataSize,
+								   bool DepthEnabled)

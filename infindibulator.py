@@ -96,7 +96,7 @@ def formatFunctionDeclarationString(functionDeclarationString):
             print("range(len(functionDeclarationString)): " + str(range(len(functionDeclarationString))))
             print("ord(functionDeclarationString[index]): " + str(ord(functionDeclarationString[index])))
             print()
-            functionDeclarationString = functionDeclarationString[:index] + "\n\t" + functionDeclarationString[index + 1:]
+            functionDeclarationString = functionDeclarationString[:index + 1] + "\n" + functionDeclarationString[index + 1:]
     
     print(functionDeclarationString)
 
