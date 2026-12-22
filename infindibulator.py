@@ -85,20 +85,44 @@ def removeExtraSpaces(myString):
 
     print(myString)
 
+    return myString
+
 def formatFunctionDeclarationString(functionDeclarationString):
 
-    for index in range(len(functionDeclarationString)):
-        if index > len(functionDeclarationString):
-            break
-        if ord(functionDeclarationString[index]) == 40 or ord(functionDeclarationString[index]) == 44:
+    myString = ""
+    commaList = []
+
+    for index in range(len(functionDeclarationString)):    
+
+        if ord(functionDeclarationString[index]) == 40:
+            # myString = functionDeclarationString[:index + 1] + "\n" + functionDeclarationString[index + 1:]
+            openParenthesis = index
+
             print()
             print("index:                                 " + str(index))
             print("range(len(functionDeclarationString)): " + str(range(len(functionDeclarationString))))
             print("ord(functionDeclarationString[index]): " + str(ord(functionDeclarationString[index])))
             print()
-            functionDeclarationString = functionDeclarationString[:index + 1] + "\n " + functionDeclarationString[index + 1:]
+
+        if ord(functionDeclarationString[index]) == 44:
+            functionDeclarationString = functionDeclarationString[:index] + "\n" + functionDeclarationString[index:]
+
+            # commaList.insert(0, index)
+            print()
+            # print("commaList: ")
+            # print(commaList)
+            print("index:                                 " + str(index))
+            print("range(len(functionDeclarationString)): " + str(range(len(functionDeclarationString))))
+            print("ord(functionDeclarationString[index]): " + str(ord(functionDeclarationString[index])))
+            print()
+
+            print(functionDeclarationString)
     
     print(functionDeclarationString)
 
-removeExtraSpaces(myString)
-formatFunctionDeclarationString(myString)
+    # for element in commaList:
+    #     functionDeclarationString = functionDeclarationString[element:] + "\n" + functionDeclarationString[:element]
+    #     print(functionDeclarationString)
+
+
+formatFunctionDeclarationString(removeExtraSpaces(myString))
