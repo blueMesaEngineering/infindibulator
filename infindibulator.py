@@ -11,7 +11,12 @@ myString = "GraphicsPipeline::GraphicsPipeline(VkDevice Device,\
 								   int NumImages,\
 								   std::vector<BufferAndMemory>& UniformBuffers,\
 								   int UniformDataSize,\
-								   bool DepthEnabled)"
+ bool DepthEnabled)"
+
+lowerCase = ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m", "n", "o", "p", "q", "r", "s", "t", "u", "v", "w", "x", "y", "z"]
+upperCase = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z"]
+numeric = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "0"]
+alphaNumeric = lowerCase + upperCase + numeric
 
 print(myString)
 
@@ -69,7 +74,8 @@ def removeExtraSpaces(myString):
     for index in range(len(myString) - 3):
         if index > len(myString) - 3:
             break
-        if ord(myString[index + 2]) == 9 or ord(myString[index + 2]) == 13 or ord(myString[index + 2]) == 32:
+        # if ord(myString[index + 2]) == 9 or ord(myString[index + 2]) == 13 or ord(myString[index + 2]) == 32:
+        if myString[index + 2] not in alphaNumeric:
             print()
             print("index:                    " + str(index))
             print("range(len(myString)):     " + str(range(len(myString))))
@@ -92,10 +98,12 @@ def formatFunctionDeclarationString(functionDeclarationString):
     myString = ""
     commaList = []
 
-    for index in range(len(functionDeclarationString)):    
+    # stringLength = len(functionDeclarationString)
+
+    for index in range(len(functionDeclarationString)):
 
         if ord(functionDeclarationString[index]) == 40:
-            # myString = functionDeclarationString[:index + 1] + "\n" + functionDeclarationString[index + 1:]
+            functionDeclarationString = functionDeclarationString[:index + 1] + "\n\t  " + functionDeclarationString[index + 1:]
             openParenthesis = index
 
             print()
@@ -105,24 +113,16 @@ def formatFunctionDeclarationString(functionDeclarationString):
             print()
 
         if ord(functionDeclarationString[index]) == 44:
-            functionDeclarationString = functionDeclarationString[:index] + "\n" + functionDeclarationString[index:]
+            functionDeclarationString = functionDeclarationString[:index] + "\n\t " + functionDeclarationString[index + 1:]
 
-            # commaList.insert(0, index)
             print()
-            # print("commaList: ")
-            # print(commaList)
             print("index:                                 " + str(index))
             print("range(len(functionDeclarationString)): " + str(range(len(functionDeclarationString))))
             print("ord(functionDeclarationString[index]): " + str(ord(functionDeclarationString[index])))
             print()
 
             print(functionDeclarationString)
-    
-    print(functionDeclarationString)
 
-    # for element in commaList:
-    #     functionDeclarationString = functionDeclarationString[element:] + "\n" + functionDeclarationString[:element]
-    #     print(functionDeclarationString)
+    return functionDeclarationString
 
-
-formatFunctionDeclarationString(removeExtraSpaces(myString))
+print(formatFunctionDeclarationString(removeExtraSpaces(myString)))
