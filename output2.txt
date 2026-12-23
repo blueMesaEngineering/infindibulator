@@ -346,11 +346,66 @@ ord(myString[index + 2]): 41
 GraphicsPipeline::GraphicsPipeline(VkDevice Device,   GLFWwindow* pWindow, VkRenderPass RenderPass, VkShaderModule vs, VkShaderModule fs, const SimpleMesh* pMesh, int NumImages, std::vector<BufferAndMemory>& UniformBuffers, int UniformDataSize, bool DepthEnabled)
 
 GraphicsPipeline::GraphicsPipeline(VkDevice Device,   GLFWwindow* pWindow, VkRenderPass RenderPass, VkShaderModule vs, VkShaderModule fs, const SimpleMesh* pMesh, int NumImages, std::vector<BufferAndMemory>& UniformBuffers, int UniformDataSize, bool DepthEnabled)
+0/263
+1/263
+2/263
+3/263
+4/263
+5/263
+6/263
+7/263
+8/263
+9/263
+10/263
+11/263
+12/263
+13/263
+14/263
+15/263
+16/263
+17/263
+18/263
+19/263
+20/263
+21/263
+22/263
+23/263
+24/263
+25/263
+26/263
+27/263
+28/263
+29/263
+30/263
+31/263
+32/263
+33/263
+34/263
 
 index:                                 34
 range(len(functionDeclarationString)): range(0, 267)
 ord(functionDeclarationString[index]): 40
 
+35/267
+36/267
+37/267
+38/267
+39/267
+40/267
+41/267
+42/267
+43/267
+44/267
+45/267
+46/267
+47/267
+48/267
+49/267
+50/267
+51/267
+52/267
+53/267
+54/267
 
 index:                                 54
 range(len(functionDeclarationString)): range(0, 269)
@@ -358,7 +413,30 @@ ord(functionDeclarationString[index]): 10
 
 GraphicsPipeline::GraphicsPipeline(
 	  VkDevice Device
-	    GLFWwindow* pWindow, VkRenderPass RenderPass, VkShaderModule vs, VkShaderModule fs, const SimpleMesh* pMesh, int NumImages, std::vector<BufferAndMemory>& UniformBuffers, int UniformDataSize, bool DepthEnabled)
+	,   GLFWwindow* pWindow, VkRenderPass RenderPass, VkShaderModule vs, VkShaderModule fs, const SimpleMesh* pMesh, int NumImages, std::vector<BufferAndMemory>& UniformBuffers, int UniformDataSize, bool DepthEnabled)
+57/269
+58/269
+59/269
+60/269
+61/269
+62/269
+63/269
+64/269
+65/269
+66/269
+67/269
+68/269
+69/269
+70/269
+71/269
+72/269
+73/269
+74/269
+75/269
+76/269
+77/269
+78/269
+79/269
 
 index:                                 79
 range(len(functionDeclarationString)): range(0, 271)
@@ -366,8 +444,33 @@ ord(functionDeclarationString[index]): 10
 
 GraphicsPipeline::GraphicsPipeline(
 	  VkDevice Device
-	    GLFWwindow* pWindow
-	  VkRenderPass RenderPass, VkShaderModule vs, VkShaderModule fs, const SimpleMesh* pMesh, int NumImages, std::vector<BufferAndMemory>& UniformBuffers, int UniformDataSize, bool DepthEnabled)
+	,   GLFWwindow* pWindow
+	, VkRenderPass RenderPass, VkShaderModule vs, VkShaderModule fs, const SimpleMesh* pMesh, int NumImages, std::vector<BufferAndMemory>& UniformBuffers, int UniformDataSize, bool DepthEnabled)
+82/271
+83/271
+84/271
+85/271
+86/271
+87/271
+88/271
+89/271
+90/271
+91/271
+92/271
+93/271
+94/271
+95/271
+96/271
+97/271
+98/271
+99/271
+100/271
+101/271
+102/271
+103/271
+104/271
+105/271
+106/271
 
 index:                                 106
 range(len(functionDeclarationString)): range(0, 273)
@@ -375,9 +478,28 @@ ord(functionDeclarationString[index]): 10
 
 GraphicsPipeline::GraphicsPipeline(
 	  VkDevice Device
-	    GLFWwindow* pWindow
-	  VkRenderPass RenderPass
-	  VkShaderModule vs, VkShaderModule fs, const SimpleMesh* pMesh, int NumImages, std::vector<BufferAndMemory>& UniformBuffers, int UniformDataSize, bool DepthEnabled)
+	,   GLFWwindow* pWindow
+	, VkRenderPass RenderPass
+	, VkShaderModule vs, VkShaderModule fs, const SimpleMesh* pMesh, int NumImages, std::vector<BufferAndMemory>& UniformBuffers, int UniformDataSize, bool DepthEnabled)
+109/273
+110/273
+111/273
+112/273
+113/273
+114/273
+115/273
+116/273
+117/273
+118/273
+119/273
+120/273
+121/273
+122/273
+123/273
+124/273
+125/273
+126/273
+127/273
 
 index:                                 127
 range(len(functionDeclarationString)): range(0, 275)
@@ -385,10 +507,29 @@ ord(functionDeclarationString[index]): 10
 
 GraphicsPipeline::GraphicsPipeline(
 	  VkDevice Device
-	    GLFWwindow* pWindow
-	  VkRenderPass RenderPass
-	  VkShaderModule vs
-	  VkShaderModule fs, const SimpleMesh* pMesh, int NumImages, std::vector<BufferAndMemory>& UniformBuffers, int UniformDataSize, bool DepthEnabled)
+	,   GLFWwindow* pWindow
+	, VkRenderPass RenderPass
+	, VkShaderModule vs
+	, VkShaderModule fs, const SimpleMesh* pMesh, int NumImages, std::vector<BufferAndMemory>& UniformBuffers, int UniformDataSize, bool DepthEnabled)
+130/275
+131/275
+132/275
+133/275
+134/275
+135/275
+136/275
+137/275
+138/275
+139/275
+140/275
+141/275
+142/275
+143/275
+144/275
+145/275
+146/275
+147/275
+148/275
 
 index:                                 148
 range(len(functionDeclarationString)): range(0, 277)
@@ -396,11 +537,36 @@ ord(functionDeclarationString[index]): 10
 
 GraphicsPipeline::GraphicsPipeline(
 	  VkDevice Device
-	    GLFWwindow* pWindow
-	  VkRenderPass RenderPass
-	  VkShaderModule vs
-	  VkShaderModule fs
-	  const SimpleMesh* pMesh, int NumImages, std::vector<BufferAndMemory>& UniformBuffers, int UniformDataSize, bool DepthEnabled)
+	,   GLFWwindow* pWindow
+	, VkRenderPass RenderPass
+	, VkShaderModule vs
+	, VkShaderModule fs
+	, const SimpleMesh* pMesh, int NumImages, std::vector<BufferAndMemory>& UniformBuffers, int UniformDataSize, bool DepthEnabled)
+151/277
+152/277
+153/277
+154/277
+155/277
+156/277
+157/277
+158/277
+159/277
+160/277
+161/277
+162/277
+163/277
+164/277
+165/277
+166/277
+167/277
+168/277
+169/277
+170/277
+171/277
+172/277
+173/277
+174/277
+175/277
 
 index:                                 175
 range(len(functionDeclarationString)): range(0, 279)
@@ -408,12 +574,27 @@ ord(functionDeclarationString[index]): 10
 
 GraphicsPipeline::GraphicsPipeline(
 	  VkDevice Device
-	    GLFWwindow* pWindow
-	  VkRenderPass RenderPass
-	  VkShaderModule vs
-	  VkShaderModule fs
-	  const SimpleMesh* pMesh
-	  int NumImages, std::vector<BufferAndMemory>& UniformBuffers, int UniformDataSize, bool DepthEnabled)
+	,   GLFWwindow* pWindow
+	, VkRenderPass RenderPass
+	, VkShaderModule vs
+	, VkShaderModule fs
+	, const SimpleMesh* pMesh
+	, int NumImages, std::vector<BufferAndMemory>& UniformBuffers, int UniformDataSize, bool DepthEnabled)
+178/279
+179/279
+180/279
+181/279
+182/279
+183/279
+184/279
+185/279
+186/279
+187/279
+188/279
+189/279
+190/279
+191/279
+192/279
 
 index:                                 192
 range(len(functionDeclarationString)): range(0, 281)
@@ -421,13 +602,59 @@ ord(functionDeclarationString[index]): 10
 
 GraphicsPipeline::GraphicsPipeline(
 	  VkDevice Device
-	    GLFWwindow* pWindow
-	  VkRenderPass RenderPass
-	  VkShaderModule vs
-	  VkShaderModule fs
-	  const SimpleMesh* pMesh
-	  int NumImages
-	  std::vector<BufferAndMemory>& UniformBuffers, int UniformDataSize, bool DepthEnabled)
+	,   GLFWwindow* pWindow
+	, VkRenderPass RenderPass
+	, VkShaderModule vs
+	, VkShaderModule fs
+	, const SimpleMesh* pMesh
+	, int NumImages
+	, std::vector<BufferAndMemory>& UniformBuffers, int UniformDataSize, bool DepthEnabled)
+195/281
+196/281
+197/281
+198/281
+199/281
+200/281
+201/281
+202/281
+203/281
+204/281
+205/281
+206/281
+207/281
+208/281
+209/281
+210/281
+211/281
+212/281
+213/281
+214/281
+215/281
+216/281
+217/281
+218/281
+219/281
+220/281
+221/281
+222/281
+223/281
+224/281
+225/281
+226/281
+227/281
+228/281
+229/281
+230/281
+231/281
+232/281
+233/281
+234/281
+235/281
+236/281
+237/281
+238/281
+239/281
+240/281
 
 index:                                 240
 range(len(functionDeclarationString)): range(0, 283)
@@ -435,21 +662,84 @@ ord(functionDeclarationString[index]): 10
 
 GraphicsPipeline::GraphicsPipeline(
 	  VkDevice Device
-	    GLFWwindow* pWindow
-	  VkRenderPass RenderPass
-	  VkShaderModule vs
-	  VkShaderModule fs
-	  const SimpleMesh* pMesh
-	  int NumImages
-	  std::vector<BufferAndMemory>& UniformBuffers
-	  int UniformDataSize, bool DepthEnabled)
+	,   GLFWwindow* pWindow
+	, VkRenderPass RenderPass
+	, VkShaderModule vs
+	, VkShaderModule fs
+	, const SimpleMesh* pMesh
+	, int NumImages
+	, std::vector<BufferAndMemory>& UniformBuffers
+	, int UniformDataSize, bool DepthEnabled)
+243/283
+244/283
+245/283
+246/283
+247/283
+248/283
+249/283
+250/283
+251/283
+252/283
+253/283
+254/283
+255/283
+256/283
+257/283
+258/283
+259/283
+260/283
+261/283
+262/283
+263/283
+
+index:                                 263
+range(len(functionDeclarationString)): range(0, 285)
+ord(functionDeclarationString[index]): 10
+
 GraphicsPipeline::GraphicsPipeline(
 	  VkDevice Device
-	    GLFWwindow* pWindow
-	  VkRenderPass RenderPass
-	  VkShaderModule vs
-	  VkShaderModule fs
-	  const SimpleMesh* pMesh
-	  int NumImages
-	  std::vector<BufferAndMemory>& UniformBuffers
-	  int UniformDataSize, bool DepthEnabled)
+	,   GLFWwindow* pWindow
+	, VkRenderPass RenderPass
+	, VkShaderModule vs
+	, VkShaderModule fs
+	, const SimpleMesh* pMesh
+	, int NumImages
+	, std::vector<BufferAndMemory>& UniformBuffers
+	, int UniformDataSize
+	, bool DepthEnabled)
+266/285
+267/285
+268/285
+269/285
+270/285
+271/285
+272/285
+273/285
+274/285
+275/285
+276/285
+277/285
+278/285
+279/285
+280/285
+281/285
+282/285
+283/285
+284/285
+
+index:                                 284
+range(len(functionDeclarationString)): range(0, 286)
+ord(functionDeclarationString[index]): 10
+
+GraphicsPipeline::GraphicsPipeline(
+	  VkDevice Device
+	,   GLFWwindow* pWindow
+	, VkRenderPass RenderPass
+	, VkShaderModule vs
+	, VkShaderModule fs
+	, const SimpleMesh* pMesh
+	, int NumImages
+	, std::vector<BufferAndMemory>& UniformBuffers
+	, int UniformDataSize
+	, bool DepthEnabled
+)

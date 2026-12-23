@@ -98,9 +98,11 @@ def formatFunctionDeclarationString(functionDeclarationString):
     myString = ""
     commaList = []
 
-    # stringLength = len(functionDeclarationString)
+    index = 0
 
-    for index in range(len(functionDeclarationString)):
+    # for index in range(len(functionDeclarationString)):
+    while index < len(functionDeclarationString):
+        print(str(index) + "/" + str(len(functionDeclarationString)))
 
         if ord(functionDeclarationString[index]) == 40:
             functionDeclarationString = functionDeclarationString[:index + 1] + "\n\t  " + functionDeclarationString[index + 1:]
@@ -113,7 +115,7 @@ def formatFunctionDeclarationString(functionDeclarationString):
             print()
 
         if ord(functionDeclarationString[index]) == 44:
-            functionDeclarationString = functionDeclarationString[:index] + "\n\t " + functionDeclarationString[index + 1:]
+            functionDeclarationString = functionDeclarationString[:index] + "\n\t, " + functionDeclarationString[index + 2:]
 
             print()
             print("index:                                 " + str(index))
@@ -122,6 +124,20 @@ def formatFunctionDeclarationString(functionDeclarationString):
             print()
 
             print(functionDeclarationString)
+            index += 2
+
+        if ord(functionDeclarationString[index]) == 41:
+            functionDeclarationString = functionDeclarationString[:index] + "\n" + functionDeclarationString[index:]
+
+            print()
+            print("index:                                 " + str(index))
+            print("range(len(functionDeclarationString)): " + str(range(len(functionDeclarationString))))
+            print("ord(functionDeclarationString[index]): " + str(ord(functionDeclarationString[index])))
+            print()
+
+            break
+
+        index += 1
 
     return functionDeclarationString
 
