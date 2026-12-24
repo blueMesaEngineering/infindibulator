@@ -108,7 +108,7 @@ def parseFunctionDeclarationString(inputFile, outputFile):
                     if line[0] in alphaNumeric or line.find("~") != -1:           # Found a function declaration, or constructor, or destructor
                         functionDeclarationString = line
                         while True:
-                            functionDeclarationString += file.readline().strip()
+                            functionDeclarationString += removeExtraSpaces(file.readline().strip()).strip()
                             if DEBUG_MODE == True:
                                 print("functionDeclarationString")
                                 print(functionDeclarationString)

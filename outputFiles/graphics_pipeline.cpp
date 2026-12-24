@@ -22,17 +22,18 @@
 #include "ogldev_vulkan_util.h"
 #include "ogldev_vulkan_graphics_pipeline.h"
 
-namespaceOgldevVKGraphicsPipeline::GraphicsPipeline(
-	  VkDeviceDevice
-	, GLFWwindow*pWindow
-	, VkRenderPassRenderPass
-	, VkShaderModulevs
-	, VkShaderModulefs
-	, constSimpleMesh*pMesh
-	, intNumImages
-	, std::vector<BufferAndMemory>&UniformBuffers
-	, intUniformDataSize
-	, boolDepthEnabled
+namespace OgldevVK {
+GraphicsPipeline::GraphicsPipeline(
+	  VkDevice Device
+	, GLFWwindow* pWindow
+	, VkRenderPass RenderPass
+	, VkShaderModule vs
+	, VkShaderModule fs
+	, const SimpleMesh* pMesh
+	, int NumImages
+	, std::vector<BufferAndMemory>& UniformBuffers
+	, int UniformDataSize
+	, bool DepthEnabled
 ){
 	m_device = Device;
 
@@ -176,3 +177,213 @@ namespaceOgldevVKGraphicsPipeline::GraphicsPipeline(
 	printf("Graphics pipeline created\n");
 }
 
+GraphicsPipeline::~GraphicsPipeline(
+	  
+)
+{	vkDestroyDescriptorSetLayout(m_device, m_descriptorSetLayout, NULL);
+	vkDestroyPipelineLayout(m_device, m_pipelineLayout, NULL);
+	vkDestroyDescriptorPool(m_device, m_descriptorPool, NULL);
+	vkDestroyPipeline(m_device, m_pipeline, NULL);
+}
+
+
+void GraphicsPipeline::Bind(
+	  VkCommandBuffer CmdBuf
+	, int ImageIndex
+)
+{	vkCmdBindPipeline(CmdBuf, VK_PIPELINE_BIND_POINT_GRAPHICS, m_pipeline);
+
+	if (m_descriptorSets.size() > 0) {
+		vkCmdBindDescriptorSets(CmdBuf, VK_PIPELINE_BIND_POINT_GRAPHICS, m_pipelineLayout, 
+								0,  // firstSet
+								1,  // descriptorSetCount
+								&m_descriptorSets[ImageIndex], 
+								0,	// dynamicOffsetCount
+								NULL);	// pDynamicOffsets
+	}	
+}
+
+
+void GraphicsPipeline::CreateDescriptorSets(
+	  const SimpleMesh* pMesh
+	, int NumImages
+	, 
+std::vector<BufferAndMemory>& UniformBuffers
+	, int UniformDataSize
+){
+	CreateDescriptorPool(NumImages);
+
+	CreateDescriptorSetLayout(UniformBuffers, UniformDataSize, pMesh->m_pTex);
+
+	AllocateDescriptorSets(NumImages);
+
+	UpdateDescriptorSets(pMesh, NumImages, UniformBuffers, UniformDataSize);
+}
+
+
+void GraphicsPipeline::CreateDescriptorPool(
+	  int NumImages
+)
+{	VkDescriptorPoolCreateInfo PoolInfo = {
+		.sType = VK_STRUCTURE_TYPE_DESCRIPTOR_POOL_CREATE_INFO,
+		.flags = 0,
+		.maxSets = (u32)NumImages,
+		.poolSizeCount = 0,
+		.pPoolSizes = NULL
+	};
+
+	VkResult res = vkCreateDescriptorPool(m_device, &PoolInfo, NULL, &m_descriptorPool);
+	CHECK_VK_RESULT(res, "vkCreateDescriptorPool");
+	printf("Descriptor pool created\n");
+}
+
+
+void GraphicsPipeline::CreateDescriptorSetLayout(
+	  std::vector<BufferAndMemory>& UniformBuffers
+	, 
+int UniformDataSize
+	, VulkanTexture* pTex
+){
+	std::vector<VkDescriptorSetLayoutBinding> LayoutBindings;
+
+	VkDescriptorSetLayoutBinding VertexShaderLayoutBinding_VB = {
+		.binding = 0,
+		.descriptorType = VK_DESCRIPTOR_TYPE_STORAGE_BUFFER,
+		.descriptorCount = 1,
+		.stageFlags = VK_SHADER_STAGE_VERTEX_BIT,
+	};
+
+	LayoutBindings.push_back(VertexShaderLayoutBinding_VB);
+	
+	VkDescriptorSetLayoutBinding VertexShaderLayoutBinding_Uniform = {
+		.binding = 1,
+		.descriptorType = VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER,
+		.descriptorCount = 1,
+		.stageFlags = VK_SHADER_STAGE_VERTEX_BIT,
+	};
+
+	VkDescriptorSetLayoutBinding FragmentShaderLayoutBinding = {
+		.binding = 2,
+		.descriptorType = VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER,
+		.descriptorCount = 1,
+		.stageFlags = VK_SHADER_STAGE_FRAGMENT_BIT,
+	};
+
+	if (UniformBuffers.size() > 0) {
+		LayoutBindings.push_back(VertexShaderLayoutBinding_Uniform);
+	}
+	
+	if (pTex) { 
+		LayoutBindings.push_back(FragmentShaderLayoutBinding);
+	}
+
+	VkDescriptorSetLayoutCreateInfo LayoutInfo = {
+		.sType = VK_STRUCTURE_TYPE_DESCRIPTOR_SET_LAYOUT_CREATE_INFO,
+		.pNext = NULL,
+		.flags = 0,			// reserved - must be zero
+		.bindingCount = (u32)LayoutBindings.size(),
+		.pBindings = LayoutBindings.data()
+	};
+
+	VkResult res = vkCreateDescriptorSetLayout(m_device, &LayoutInfo, NULL, &m_descriptorSetLayout);
+	CHECK_VK_RESULT(res, "vkCreateDescriptorSetLayout");
+}
+
+void GraphicsPipeline::AllocateDescriptorSets(
+	  int NumImages
+)
+{	std::vector<VkDescriptorSetLayout> Layouts(NumImages, m_descriptorSetLayout);
+
+	VkDescriptorSetAllocateInfo AllocInfo = {
+		.sType = VK_STRUCTURE_TYPE_DESCRIPTOR_SET_ALLOCATE_INFO,
+		.pNext = NULL,
+		.descriptorPool = m_descriptorPool,
+		.descriptorSetCount = (u32)NumImages,
+		.pSetLayouts = Layouts.data()
+	};
+
+	m_descriptorSets.resize(NumImages);
+
+	VkResult res = vkAllocateDescriptorSets(m_device, &AllocInfo, m_descriptorSets.data());
+	CHECK_VK_RESULT(res, "vkAllocateDescriptorSets");
+}
+
+
+void GraphicsPipeline::UpdateDescriptorSets(
+	  const SimpleMesh* pMesh
+	, int NumImages
+	, 
+std::vector<BufferAndMemory>& UniformBuffers
+	, int UniformDataSize
+){
+	VkDescriptorBufferInfo BufferInfo_VB = {
+		.buffer = pMesh->m_vb.m_buffer,
+		.offset = 0,
+		.range = pMesh->m_vertexBufferSize,  // can also be VK_WHOLE_SIZE
+	};
+	
+	VkDescriptorImageInfo ImageInfo;
+	
+	if (pMesh->m_pTex) {
+		ImageInfo.sampler = pMesh->m_pTex->m_sampler;
+		ImageInfo.imageView = pMesh->m_pTex->m_view;
+		ImageInfo.imageLayout = VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL;
+	}
+	
+	std::vector<VkWriteDescriptorSet> WriteDescriptorSet;
+
+	for (size_t i = 0; i < NumImages; i++) {
+
+		WriteDescriptorSet.push_back(
+			VkWriteDescriptorSet{
+				.sType = VK_STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET,
+				.dstSet = m_descriptorSets[i],
+				.dstBinding = 0,
+				.dstArrayElement = 0,
+				.descriptorCount = 1,
+				.descriptorType = VK_DESCRIPTOR_TYPE_STORAGE_BUFFER,
+				.pBufferInfo = &BufferInfo_VB
+			}
+		);
+
+		if (UniformBuffers.size() > 0) {
+			VkDescriptorBufferInfo BufferInfo_Uniform = {
+				.buffer = UniformBuffers[i].m_buffer,
+				.offset = 0,
+				.range = (VkDeviceSize)UniformDataSize,
+			};
+
+			WriteDescriptorSet.push_back(
+				VkWriteDescriptorSet{
+					.sType = VK_STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET,
+					.dstSet = m_descriptorSets[i],
+					.dstBinding = 1,
+					.dstArrayElement = 0,
+					.descriptorCount = 1,
+					.descriptorType = VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER,
+					.pBufferInfo = &BufferInfo_Uniform
+				}
+			);
+		}
+		
+		if (pMesh->m_pTex) {
+			WriteDescriptorSet.push_back(
+				VkWriteDescriptorSet{
+					.sType = VK_STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET,
+					.dstSet = m_descriptorSets[i],
+					.dstBinding = 2,
+					.dstArrayElement = 0,
+					.descriptorCount = 1,
+					.descriptorType = VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER,
+					.pImageInfo = &ImageInfo
+				}
+			);
+		}
+	}
+
+	vkUpdateDescriptorSets(m_device, 
+						   (u32)WriteDescriptorSet.size(), WriteDescriptorSet.data(), 
+						   0, NULL);
+}
+
+}
