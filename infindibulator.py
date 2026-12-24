@@ -1,6 +1,6 @@
 
 
-DEBUG_MODE = False
+DEBUG_MODE = True
 
 myString = "GraphicsPipeline::GraphicsPipeline(VkDevice Device, GLFWwindow* pWindow, VkRenderPass RenderPass,\n\
 								   VkShaderModule vs, VkShaderModule fs,\n\
@@ -25,7 +25,7 @@ def removeExtraSpaces(myString):
         if index > len(myString) - 3:
             break
         
-        if ord(myString[index + 2]) == 9 or ord(myString[index + 2]) == 13 or ord(myString[index + 2]) == 32:
+        if ord(myString[index + 2]) == 9 or ord(myString[index + 2]) == 10 or ord(myString[index + 2]) == 13 or ord(myString[index + 2]) == 32:
             if DEBUG_MODE == True:
                 print()
                 print("index:                    " + str(index))
@@ -35,14 +35,12 @@ def removeExtraSpaces(myString):
                 print(myString)
                 print()
             secondIndex = 2
-            while (ord(myString[index + secondIndex]) == 9 or ord(myString[index + secondIndex]) == 13 or ord(myString[index + secondIndex]) == 32):
+            while (ord(myString[index + secondIndex]) == 9 or ord(myString[index + secondIndex]) == 10 or ord(myString[index + secondIndex]) == 13 or ord(myString[index + secondIndex]) == 32):
                 myString = myString[:index + 2] + myString[index + secondIndex:len(myString)]
                 secondIndex += 1
                 if DEBUG_MODE == True:
                     print(secondIndex)
                     print(myString)
-
-    print(myString)
 
     return myString
 
@@ -60,10 +58,10 @@ def formatFunctionDeclarationString(functionDeclarationString):
             functionDeclarationString = functionDeclarationString[:index + 1] + "\n\t  " + functionDeclarationString[index + 1:]
 
         if ord(functionDeclarationString[index]) == 44:
-            if (functionDeclarationString[index + 2] == " "):
-                functionDeclarationString = functionDeclarationString[:index] + "\n\t," + functionDeclarationString[index + 2:]
+            if (functionDeclarationString[index + 1] == " "):
+                functionDeclarationString = functionDeclarationString[:index] + "\n\t," + functionDeclarationString[index + 1:]
             else:
-                functionDeclarationString = functionDeclarationString[:index] + "\n\t, " + functionDeclarationString[index + 2:]
+                functionDeclarationString = functionDeclarationString[:index] + "\n\t, " + functionDeclarationString[index + 1:]
 
             index += 2
 
@@ -77,6 +75,7 @@ def formatFunctionDeclarationString(functionDeclarationString):
             print("index:                                 " + str(index))
             print("range(len(functionDeclarationString)): " + str(range(len(functionDeclarationString))))
             print("ord(functionDeclarationString[index]): " + str(ord(functionDeclarationString[index])))
+            print(functionDeclarationString)
             print()
 
         index += 1
@@ -95,6 +94,8 @@ def importCPlusPlusFile(filename):
 
 
 def parseFunctionDeclarationString(inputFile, outputFile):
+    if DEBUG_MODE == True:
+        print("Entering parseFunctionDeclarationString")
 
     with open(outputFile, "w") as output:
         with open(inputFile, "r") as file:
@@ -107,7 +108,10 @@ def parseFunctionDeclarationString(inputFile, outputFile):
                     if line[0] in alphaNumeric or line.find("~") != -1:           # Found a function declaration, or constructor, or destructor
                         functionDeclarationString = line
                         while True:
-                            functionDeclarationString += file.readline()
+                            functionDeclarationString += file.readline().strip()
+                            if DEBUG_MODE == True:
+                                print("functionDeclarationString")
+                                print(functionDeclarationString)
                             if functionDeclarationString.find(")") != -1:
                                 output.write(formatFunctionDeclarationString(removeExtraSpaces(functionDeclarationString)))
                                 break
