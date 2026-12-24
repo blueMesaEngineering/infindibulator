@@ -1,8 +1,6 @@
-# filename = "graphics_pipeline.cpp"
 
-# with open(filename, 'r') as file
-#     for line in file
-#         print(line.strip())
+
+DEBUG_MODE = False
 
 myString = "GraphicsPipeline::GraphicsPipeline(VkDevice Device, GLFWwindow* pWindow, VkRenderPass RenderPass,\n\
 								   VkShaderModule vs, VkShaderModule fs,\n\
@@ -17,7 +15,9 @@ upperCase = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N
 numeric = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "0"]
 alphaNumeric = lowerCase + upperCase + numeric
 
-print(myString)
+cPlusPlusTypes = ["void", "bool", "char", "char8_t", "char16_t", "char32_t", "wchar_t", "int", "short", "long", "signed", "unsigned", "float", "double"]
+
+# print(myString)
 
 def removeExtraSpaces(myString):
 
@@ -26,30 +26,35 @@ def removeExtraSpaces(myString):
             break
         
         if ord(myString[index + 2]) == 9 or ord(myString[index + 2]) == 13 or ord(myString[index + 2]) == 32:
-            # print()
-            # print("index:                    " + str(index))
-            # print("range(len(myString)):     " + str(range(len(myString))))
-            # print("ord(myString[index + 2]): " + str(ord(myString[index + 2])))
-            # print()
-            # print(myString)
-            # print()
+            if DEBUG_MODE == True:
+                print()
+                print("index:                    " + str(index))
+                print("range(len(myString)):     " + str(range(len(myString))))
+                print("ord(myString[index + 2]): " + str(ord(myString[index + 2])))
+                print()
+                print(myString)
+                print()
             secondIndex = 2
             while (ord(myString[index + secondIndex]) == 9 or ord(myString[index + secondIndex]) == 13 or ord(myString[index + secondIndex]) == 32):
                 myString = myString[:index + 2] + myString[index + secondIndex:len(myString)]
                 secondIndex += 1
-                # print(secondIndex)
-                # print(myString)
+                if DEBUG_MODE == True:
+                    print(secondIndex)
+                    print(myString)
 
     print(myString)
 
     return myString
+
+
 
 def formatFunctionDeclarationString(functionDeclarationString):
 
     index = 0
 
     while index < len(functionDeclarationString):
-        # print(str(index) + "/" + str(len(functionDeclarationString)))
+        if DEBUG_MODE == True:
+            print(str(index) + "/" + str(len(functionDeclarationString)))
 
         if ord(functionDeclarationString[index]) == 40:
             functionDeclarationString = functionDeclarationString[:index + 1] + "\n\t  " + functionDeclarationString[index + 1:]
@@ -67,14 +72,62 @@ def formatFunctionDeclarationString(functionDeclarationString):
 
             break
 
-            # print()
-            # print("index:                                 " + str(index))
-            # print("range(len(functionDeclarationString)): " + str(range(len(functionDeclarationString))))
-            # print("ord(functionDeclarationString[index]): " + str(ord(functionDeclarationString[index])))
-            # print()
+        if DEBUG_MODE == True:
+            print()
+            print("index:                                 " + str(index))
+            print("range(len(functionDeclarationString)): " + str(range(len(functionDeclarationString))))
+            print("ord(functionDeclarationString[index]): " + str(ord(functionDeclarationString[index])))
+            print()
 
         index += 1
 
     return functionDeclarationString
 
-print(formatFunctionDeclarationString(removeExtraSpaces(myString)))
+
+
+def importCPlusPlusFile(filename):
+    
+    with open(filename, "r") as file:
+        fileData = file.read()
+
+    return fileData
+
+
+
+def parseFunctionDeclarationString(inputFile, outputFile):
+
+    with open(outputFile, "w") as output:
+        with open(inputFile, "r") as file:
+            while True:
+                line = file.readline()
+                if not line:
+                    break
+                
+                if line.find("("):
+                    if line[0] in alphaNumeric or line.find("~") != -1:           # Found a function declaration, or constructor, or destructor
+                        functionDeclarationString = line
+                        while True:
+                            functionDeclarationString += file.readline()
+                            if functionDeclarationString.find(")") != -1:
+                                output.write(formatFunctionDeclarationString(removeExtraSpaces(functionDeclarationString)))
+                                break
+
+                    else:
+                        output.write(line)
+
+                else:
+                    output.write(line)
+
+
+def doStuff():
+
+    inputFile = "./inputFiles/graphics_pipeline.cpp"
+    outputFile = "./outputFiles/graphics_pipeline.cpp"
+
+    parseFunctionDeclarationString(inputFile, outputFile)
+    
+    # print(formatFunctionDeclarationString(removeExtraSpaces(myString)))
+
+
+
+doStuff()
