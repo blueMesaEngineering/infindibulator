@@ -23,7 +23,7 @@
 #include "ogldev_vulkan_graphics_pipeline.h"
 
 namespace OgldevVK {
-
+	
 GraphicsPipeline::GraphicsPipeline(VkDevice Device, GLFWwindow* pWindow, VkRenderPass RenderPass,
 								   VkShaderModule vs, VkShaderModule fs,
 								   const SimpleMesh* pMesh,

@@ -1,5 +1,3 @@
-txt = "Thank you \nfor the music, \r\nWelcome to the jungle"
-
 txt = "void GraphicsPipeline::CreateDescriptorSets(const SimpleMesh* pMesh, int NumImages,\
 											std::vector<BufferAndMemory>& UniformBuffers, \
 											int UniformDataSize)"
@@ -26,7 +24,7 @@ print()
 char = '\t'
 for index, element in enumerate(newArray):
 	newArray[index] = element.replace(char, '')
-    
+
 print(newArray)
 print()
 
@@ -40,7 +38,7 @@ index = 0
 for index, element in enumerate(newArray):
 	if (newArray[index] == ',') and (newArray[index + 1] != ' '):
 		newArray = newArray[:index] + ", " + newArray[index + 1:]
-            
+
 print(newArray)
 print()
 
@@ -51,11 +49,24 @@ for index, element in enumerate(newArray):
 print(newArray)
 print()
 
-index = 0
-for index in enumerate(newArray):
+for index, element in enumerate(newArray):
 	if (newArray[index] == ','):
-		newArray = newArray[:index] + "\n\t," + newArray[index + 1:]
-            index = index + 3
+		newArray = newArray[:index] + "\n\t" + newArray[index + 1:]
+
+print(newArray)
+print()
+
+firstTab = newArray.find('\t')
+for index, element in enumerate(newArray):
+	if (newArray[index] == '\t'):
+		if index > firstTab:
+			newArray = newArray[:index] + "\t," + newArray[index + 1:]
+
+print(newArray)
+print()
+
+closeParenthesis = newArray.find(')')
+newArray = newArray[:closeParenthesis] + "\n" + newArray[closeParenthesis:]
 
 print(newArray)
 print()

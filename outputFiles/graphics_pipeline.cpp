@@ -22,8 +22,7 @@
 #include "ogldev_vulkan_util.h"
 #include "ogldev_vulkan_graphics_pipeline.h"
 
-namespace OgldevVK {
-GraphicsPipeline::GraphicsPipeline(
+namespace OgldevVK {GraphicsPipeline::GraphicsPipeline(
 	  VkDevice Device
 	, GLFWwindow* pWindow
 	, VkRenderPass RenderPass
@@ -34,7 +33,8 @@ GraphicsPipeline::GraphicsPipeline(
 	, std::vector<BufferAndMemory>& UniformBuffers
 	, int UniformDataSize
 	, bool DepthEnabled
-){
+)
+{
 	m_device = Device;
 
 	if (pMesh) {
@@ -179,8 +179,8 @@ GraphicsPipeline::GraphicsPipeline(
 
 GraphicsPipeline::~GraphicsPipeline(
 	  
-)
-{	vkDestroyDescriptorSetLayout(m_device, m_descriptorSetLayout, NULL);
+){
+	vkDestroyDescriptorSetLayout(m_device, m_descriptorSetLayout, NULL);
 	vkDestroyPipelineLayout(m_device, m_pipelineLayout, NULL);
 	vkDestroyDescriptorPool(m_device, m_descriptorPool, NULL);
 	vkDestroyPipeline(m_device, m_pipeline, NULL);
@@ -190,8 +190,8 @@ GraphicsPipeline::~GraphicsPipeline(
 void GraphicsPipeline::Bind(
 	  VkCommandBuffer CmdBuf
 	, int ImageIndex
-)
-{	vkCmdBindPipeline(CmdBuf, VK_PIPELINE_BIND_POINT_GRAPHICS, m_pipeline);
+){
+	vkCmdBindPipeline(CmdBuf, VK_PIPELINE_BIND_POINT_GRAPHICS, m_pipeline);
 
 	if (m_descriptorSets.size() > 0) {
 		vkCmdBindDescriptorSets(CmdBuf, VK_PIPELINE_BIND_POINT_GRAPHICS, m_pipelineLayout, 
@@ -207,10 +207,10 @@ void GraphicsPipeline::Bind(
 void GraphicsPipeline::CreateDescriptorSets(
 	  const SimpleMesh* pMesh
 	, int NumImages
-	, 
-std::vector<BufferAndMemory>& UniformBuffers
+	, std::vector<BufferAndMemory>& UniformBuffers
 	, int UniformDataSize
-){
+)
+{
 	CreateDescriptorPool(NumImages);
 
 	CreateDescriptorSetLayout(UniformBuffers, UniformDataSize, pMesh->m_pTex);
@@ -223,8 +223,8 @@ std::vector<BufferAndMemory>& UniformBuffers
 
 void GraphicsPipeline::CreateDescriptorPool(
 	  int NumImages
-)
-{	VkDescriptorPoolCreateInfo PoolInfo = {
+){
+	VkDescriptorPoolCreateInfo PoolInfo = {
 		.sType = VK_STRUCTURE_TYPE_DESCRIPTOR_POOL_CREATE_INFO,
 		.flags = 0,
 		.maxSets = (u32)NumImages,
@@ -240,10 +240,10 @@ void GraphicsPipeline::CreateDescriptorPool(
 
 void GraphicsPipeline::CreateDescriptorSetLayout(
 	  std::vector<BufferAndMemory>& UniformBuffers
-	, 
-int UniformDataSize
+	, int UniformDataSize
 	, VulkanTexture* pTex
-){
+)
+{
 	std::vector<VkDescriptorSetLayoutBinding> LayoutBindings;
 
 	VkDescriptorSetLayoutBinding VertexShaderLayoutBinding_VB = {
@@ -291,8 +291,8 @@ int UniformDataSize
 
 void GraphicsPipeline::AllocateDescriptorSets(
 	  int NumImages
-)
-{	std::vector<VkDescriptorSetLayout> Layouts(NumImages, m_descriptorSetLayout);
+){
+	std::vector<VkDescriptorSetLayout> Layouts(NumImages, m_descriptorSetLayout);
 
 	VkDescriptorSetAllocateInfo AllocInfo = {
 		.sType = VK_STRUCTURE_TYPE_DESCRIPTOR_SET_ALLOCATE_INFO,
@@ -312,10 +312,10 @@ void GraphicsPipeline::AllocateDescriptorSets(
 void GraphicsPipeline::UpdateDescriptorSets(
 	  const SimpleMesh* pMesh
 	, int NumImages
-	, 
-std::vector<BufferAndMemory>& UniformBuffers
+	, std::vector<BufferAndMemory>& UniformBuffers
 	, int UniformDataSize
-){
+)
+{
 	VkDescriptorBufferInfo BufferInfo_VB = {
 		.buffer = pMesh->m_vb.m_buffer,
 		.offset = 0,
