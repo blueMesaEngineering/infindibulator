@@ -22,7 +22,29 @@
 #include "ogldev_vulkan_util.h"
 #include "ogldev_vulkan_graphics_pipeline.h"
 
-namespace OgldevVK {GraphicsPipeline::GraphicsPipeline(
+namespace OgldevVK {
+	
+//****************************************************************************************************
+//
+// Name:        GraphicsPipeline::GraphicsPipeline
+// Type:        Constructor
+// Parameters:  VkDevice Device
+//              GLFWwindow* pWindow
+//              VkRenderPass RenderPass
+//              VkShaderModule vs
+//              VkShaderModule fs
+//              const SimpleMesh* pMesh
+//              int NumImages
+//              std::vector<BufferAndMemory>& UniformBuffers
+//              int UniformDataSize
+//              bool DepthEnabled
+// Author:      
+// Date:        
+// Comments:    
+//
+//****************************************************************************************************
+
+GraphicsPipeline::GraphicsPipeline(
 	  VkDevice Device
 	, GLFWwindow* pWindow
 	, VkRenderPass RenderPass
@@ -177,15 +199,37 @@ namespace OgldevVK {GraphicsPipeline::GraphicsPipeline(
 	printf("Graphics pipeline created\n");
 }
 
-GraphicsPipeline::~GraphicsPipeline(
-	  
-){
+//****************************************************************************************************
+//
+// Name:        GraphicsPipeline::~GraphicsPipeline
+// Type:        Destructor
+// Parameters:  
+// Author:      
+// Date:        
+// Comments:    
+//
+//****************************************************************************************************
+
+GraphicsPipeline::~GraphicsPipeline()
+{
 	vkDestroyDescriptorSetLayout(m_device, m_descriptorSetLayout, NULL);
 	vkDestroyPipelineLayout(m_device, m_pipelineLayout, NULL);
 	vkDestroyDescriptorPool(m_device, m_descriptorPool, NULL);
 	vkDestroyPipeline(m_device, m_pipeline, NULL);
 }
 
+
+//****************************************************************************************************
+//
+// Name:        GraphicsPipeline::Bind
+// Type:        void
+// Parameters:  VkCommandBuffer CmdBuf
+//              int ImageIndex
+// Author:      
+// Date:        
+// Comments:    
+//
+//****************************************************************************************************
 
 void GraphicsPipeline::Bind(
 	  VkCommandBuffer CmdBuf
@@ -204,6 +248,20 @@ void GraphicsPipeline::Bind(
 }
 
 
+//****************************************************************************************************
+//
+// Name:        GraphicsPipeline::CreateDescriptorSets
+// Type:        void
+// Parameters:  const SimpleMesh* pMesh
+//              int NumImages
+//              std::vector<BufferAndMemory>& UniformBuffers
+//              int UniformDataSize
+// Author:      
+// Date:        
+// Comments:    
+//
+//****************************************************************************************************
+
 void GraphicsPipeline::CreateDescriptorSets(
 	  const SimpleMesh* pMesh
 	, int NumImages
@@ -221,6 +279,17 @@ void GraphicsPipeline::CreateDescriptorSets(
 }
 
 
+//****************************************************************************************************
+//
+// Name:        GraphicsPipeline::CreateDescriptorPool
+// Type:        void
+// Parameters:  int NumImages
+// Author:      
+// Date:        
+// Comments:    
+//
+//****************************************************************************************************
+
 void GraphicsPipeline::CreateDescriptorPool(
 	  int NumImages
 ){
@@ -237,6 +306,19 @@ void GraphicsPipeline::CreateDescriptorPool(
 	printf("Descriptor pool created\n");
 }
 
+
+//****************************************************************************************************
+//
+// Name:        GraphicsPipeline::CreateDescriptorSetLayout
+// Type:        void
+// Parameters:  std::vector<BufferAndMemory>& UniformBuffers
+//              int UniformDataSize
+//              VulkanTexture* pTex
+// Author:      
+// Date:        
+// Comments:    
+//
+//****************************************************************************************************
 
 void GraphicsPipeline::CreateDescriptorSetLayout(
 	  std::vector<BufferAndMemory>& UniformBuffers
@@ -289,6 +371,17 @@ void GraphicsPipeline::CreateDescriptorSetLayout(
 	CHECK_VK_RESULT(res, "vkCreateDescriptorSetLayout");
 }
 
+//****************************************************************************************************
+//
+// Name:        GraphicsPipeline::AllocateDescriptorSets
+// Type:        void
+// Parameters:  int NumImages
+// Author:      
+// Date:        
+// Comments:    
+//
+//****************************************************************************************************
+
 void GraphicsPipeline::AllocateDescriptorSets(
 	  int NumImages
 ){
@@ -308,6 +401,20 @@ void GraphicsPipeline::AllocateDescriptorSets(
 	CHECK_VK_RESULT(res, "vkAllocateDescriptorSets");
 }
 
+
+//****************************************************************************************************
+//
+// Name:        GraphicsPipeline::UpdateDescriptorSets
+// Type:        void
+// Parameters:  const SimpleMesh* pMesh
+//              int NumImages
+//              std::vector<BufferAndMemory>& UniformBuffers
+//              int UniformDataSize
+// Author:      
+// Date:        
+// Comments:    
+//
+//****************************************************************************************************
 
 void GraphicsPipeline::UpdateDescriptorSets(
 	  const SimpleMesh* pMesh

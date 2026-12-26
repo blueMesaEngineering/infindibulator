@@ -1,37 +1,20 @@
 Entering parseFunctionDeclarationString
 functionDeclarationString
-namespace OgldevVK {
-	
-
-functionDeclarationString
-namespace OgldevVK {
-	
-GraphicsPipeline::GraphicsPipeline(VkDevice Device, GLFWwindow* pWindow, VkRenderPass RenderPass,
-
-functionDeclarationString
-namespace OgldevVK {
-	
 GraphicsPipeline::GraphicsPipeline(VkDevice Device, GLFWwindow* pWindow, VkRenderPass RenderPass,
 								   VkShaderModule vs, VkShaderModule fs,
 
 functionDeclarationString
-namespace OgldevVK {
-	
 GraphicsPipeline::GraphicsPipeline(VkDevice Device, GLFWwindow* pWindow, VkRenderPass RenderPass,
 								   VkShaderModule vs, VkShaderModule fs,
 								   const SimpleMesh* pMesh,
 
 functionDeclarationString
-namespace OgldevVK {
-	
 GraphicsPipeline::GraphicsPipeline(VkDevice Device, GLFWwindow* pWindow, VkRenderPass RenderPass,
 								   VkShaderModule vs, VkShaderModule fs,
 								   const SimpleMesh* pMesh,
 								   int NumImages,
 
 functionDeclarationString
-namespace OgldevVK {
-	
 GraphicsPipeline::GraphicsPipeline(VkDevice Device, GLFWwindow* pWindow, VkRenderPass RenderPass,
 								   VkShaderModule vs, VkShaderModule fs,
 								   const SimpleMesh* pMesh,
@@ -39,8 +22,6 @@ GraphicsPipeline::GraphicsPipeline(VkDevice Device, GLFWwindow* pWindow, VkRende
 								   std::vector<BufferAndMemory>& UniformBuffers,
 
 functionDeclarationString
-namespace OgldevVK {
-	
 GraphicsPipeline::GraphicsPipeline(VkDevice Device, GLFWwindow* pWindow, VkRenderPass RenderPass,
 								   VkShaderModule vs, VkShaderModule fs,
 								   const SimpleMesh* pMesh,
@@ -49,8 +30,6 @@ GraphicsPipeline::GraphicsPipeline(VkDevice Device, GLFWwindow* pWindow, VkRende
 								   int UniformDataSize,
 
 functionDeclarationString
-namespace OgldevVK {
-	
 GraphicsPipeline::GraphicsPipeline(VkDevice Device, GLFWwindow* pWindow, VkRenderPass RenderPass,
 								   VkShaderModule vs, VkShaderModule fs,
 								   const SimpleMesh* pMesh,
@@ -59,12 +38,10 @@ GraphicsPipeline::GraphicsPipeline(VkDevice Device, GLFWwindow* pWindow, VkRende
 								   int UniformDataSize,
 								   bool DepthEnabled)
 
-namespace OgldevVK { 	 GraphicsPipeline::GraphicsPipeline(VkDevice Device, GLFWwindow* pWindow, VkRenderPass RenderPass, 								   VkShaderModule vs, VkShaderModule fs, 								   const SimpleMesh* pMesh, 								   int NumImages, 								   std::vector<BufferAndMemory>& UniformBuffers, 								   int UniformDataSize, 								   bool DepthEnabled)
+GraphicsPipeline::GraphicsPipeline(VkDevice Device, GLFWwindow* pWindow, VkRenderPass RenderPass, 								   VkShaderModule vs, VkShaderModule fs, 								   const SimpleMesh* pMesh, 								   int NumImages, 								   std::vector<BufferAndMemory>& UniformBuffers, 								   int UniformDataSize, 								   bool DepthEnabled)
 
-['namespace OgldevVK {', '\t', 'GraphicsPipeline::GraphicsPipeline(VkDevice Device, GLFWwindow* pWindow, VkRenderPass RenderPass,', '\t\t\t\t\t\t\t\t   VkShaderModule vs, VkShaderModule fs,', '\t\t\t\t\t\t\t\t   const SimpleMesh* pMesh,', '\t\t\t\t\t\t\t\t   int NumImages,', '\t\t\t\t\t\t\t\t   std::vector<BufferAndMemory>& UniformBuffers,', '\t\t\t\t\t\t\t\t   int UniformDataSize,', '\t\t\t\t\t\t\t\t   bool DepthEnabled)']
+['GraphicsPipeline::GraphicsPipeline(VkDevice Device, GLFWwindow* pWindow, VkRenderPass RenderPass,', '\t\t\t\t\t\t\t\t   VkShaderModule vs, VkShaderModule fs,', '\t\t\t\t\t\t\t\t   const SimpleMesh* pMesh,', '\t\t\t\t\t\t\t\t   int NumImages,', '\t\t\t\t\t\t\t\t   std::vector<BufferAndMemory>& UniformBuffers,', '\t\t\t\t\t\t\t\t   int UniformDataSize,', '\t\t\t\t\t\t\t\t   bool DepthEnabled)']
 
-namespace OgldevVK {
-	
 GraphicsPipeline::GraphicsPipeline(VkDevice Device, GLFWwindow* pWindow, VkRenderPass RenderPass,
 								   VkShaderModule vs, VkShaderModule fs,
 								   const SimpleMesh* pMesh,
@@ -73,18 +50,18 @@ GraphicsPipeline::GraphicsPipeline(VkDevice Device, GLFWwindow* pWindow, VkRende
 								   int UniformDataSize,
 								   bool DepthEnabled)
 
-['n', 'a', 'm', 'e', 's', 'p', 'a', 'c', 'e', ' ', 'O', 'g', 'l', 'd', 'e', 'v', 'V', 'K', ' ', '{', 'G', 'r', 'a', 'p', 'h', 'i', 'c', 's', 'P', 'i', 'p', 'e', 'l', 'i', 'n', 'e', ':', ':', 'G', 'r', 'a', 'p', 'h', 'i', 'c', 's', 'P', 'i', 'p', 'e', 'l', 'i', 'n', 'e', '(', 'V', 'k', 'D', 'e', 'v', 'i', 'c', 'e', ' ', 'D', 'e', 'v', 'i', 'c', 'e', ',', ' ', 'G', 'L', 'F', 'W', 'w', 'i', 'n', 'd', 'o', 'w', '*', ' ', 'p', 'W', 'i', 'n', 'd', 'o', 'w', ',', ' ', 'V', 'k', 'R', 'e', 'n', 'd', 'e', 'r', 'P', 'a', 's', 's', ' ', 'R', 'e', 'n', 'd', 'e', 'r', 'P', 'a', 's', 's', ',', 'V', 'k', 'S', 'h', 'a', 'd', 'e', 'r', 'M', 'o', 'd', 'u', 'l', 'e', ' ', 'v', 's', ',', ' ', 'V', 'k', 'S', 'h', 'a', 'd', 'e', 'r', 'M', 'o', 'd', 'u', 'l', 'e', ' ', 'f', 's', ',', 'c', 'o', 'n', 's', 't', ' ', 'S', 'i', 'm', 'p', 'l', 'e', 'M', 'e', 's', 'h', '*', ' ', 'p', 'M', 'e', 's', 'h', ',', 'i', 'n', 't', ' ', 'N', 'u', 'm', 'I', 'm', 'a', 'g', 'e', 's', ',', 's', 't', 'd', ':', ':', 'v', 'e', 'c', 't', 'o', 'r', '<', 'B', 'u', 'f', 'f', 'e', 'r', 'A', 'n', 'd', 'M', 'e', 'm', 'o', 'r', 'y', '>', '&', ' ', 'U', 'n', 'i', 'f', 'o', 'r', 'm', 'B', 'u', 'f', 'f', 'e', 'r', 's', ',', 'i', 'n', 't', ' ', 'U', 'n', 'i', 'f', 'o', 'r', 'm', 'D', 'a', 't', 'a', 'S', 'i', 'z', 'e', ',', 'b', 'o', 'o', 'l', ' ', 'D', 'e', 'p', 't', 'h', 'E', 'n', 'a', 'b', 'l', 'e', 'd', ')']
+['G', 'r', 'a', 'p', 'h', 'i', 'c', 's', 'P', 'i', 'p', 'e', 'l', 'i', 'n', 'e', ':', ':', 'G', 'r', 'a', 'p', 'h', 'i', 'c', 's', 'P', 'i', 'p', 'e', 'l', 'i', 'n', 'e', '(', 'V', 'k', 'D', 'e', 'v', 'i', 'c', 'e', ' ', 'D', 'e', 'v', 'i', 'c', 'e', ',', ' ', 'G', 'L', 'F', 'W', 'w', 'i', 'n', 'd', 'o', 'w', '*', ' ', 'p', 'W', 'i', 'n', 'd', 'o', 'w', ',', ' ', 'V', 'k', 'R', 'e', 'n', 'd', 'e', 'r', 'P', 'a', 's', 's', ' ', 'R', 'e', 'n', 'd', 'e', 'r', 'P', 'a', 's', 's', ',', 'V', 'k', 'S', 'h', 'a', 'd', 'e', 'r', 'M', 'o', 'd', 'u', 'l', 'e', ' ', 'v', 's', ',', ' ', 'V', 'k', 'S', 'h', 'a', 'd', 'e', 'r', 'M', 'o', 'd', 'u', 'l', 'e', ' ', 'f', 's', ',', 'c', 'o', 'n', 's', 't', ' ', 'S', 'i', 'm', 'p', 'l', 'e', 'M', 'e', 's', 'h', '*', ' ', 'p', 'M', 'e', 's', 'h', ',', 'i', 'n', 't', ' ', 'N', 'u', 'm', 'I', 'm', 'a', 'g', 'e', 's', ',', 's', 't', 'd', ':', ':', 'v', 'e', 'c', 't', 'o', 'r', '<', 'B', 'u', 'f', 'f', 'e', 'r', 'A', 'n', 'd', 'M', 'e', 'm', 'o', 'r', 'y', '>', '&', ' ', 'U', 'n', 'i', 'f', 'o', 'r', 'm', 'B', 'u', 'f', 'f', 'e', 'r', 's', ',', 'i', 'n', 't', ' ', 'U', 'n', 'i', 'f', 'o', 'r', 'm', 'D', 'a', 't', 'a', 'S', 'i', 'z', 'e', ',', 'b', 'o', 'o', 'l', ' ', 'D', 'e', 'p', 't', 'h', 'E', 'n', 'a', 'b', 'l', 'e', 'd', ')']
 
-['n', 'a', 'm', 'e', 's', 'p', 'a', 'c', 'e', ' ', 'O', 'g', 'l', 'd', 'e', 'v', 'V', 'K', ' ', '{', 'G', 'r', 'a', 'p', 'h', 'i', 'c', 's', 'P', 'i', 'p', 'e', 'l', 'i', 'n', 'e', ':', ':', 'G', 'r', 'a', 'p', 'h', 'i', 'c', 's', 'P', 'i', 'p', 'e', 'l', 'i', 'n', 'e', '(', 'V', 'k', 'D', 'e', 'v', 'i', 'c', 'e', ' ', 'D', 'e', 'v', 'i', 'c', 'e', ',', ' ', 'G', 'L', 'F', 'W', 'w', 'i', 'n', 'd', 'o', 'w', '*', ' ', 'p', 'W', 'i', 'n', 'd', 'o', 'w', ',', ' ', 'V', 'k', 'R', 'e', 'n', 'd', 'e', 'r', 'P', 'a', 's', 's', ' ', 'R', 'e', 'n', 'd', 'e', 'r', 'P', 'a', 's', 's', ',', 'V', 'k', 'S', 'h', 'a', 'd', 'e', 'r', 'M', 'o', 'd', 'u', 'l', 'e', ' ', 'v', 's', ',', ' ', 'V', 'k', 'S', 'h', 'a', 'd', 'e', 'r', 'M', 'o', 'd', 'u', 'l', 'e', ' ', 'f', 's', ',', 'c', 'o', 'n', 's', 't', ' ', 'S', 'i', 'm', 'p', 'l', 'e', 'M', 'e', 's', 'h', '*', ' ', 'p', 'M', 'e', 's', 'h', ',', 'i', 'n', 't', ' ', 'N', 'u', 'm', 'I', 'm', 'a', 'g', 'e', 's', ',', 's', 't', 'd', ':', ':', 'v', 'e', 'c', 't', 'o', 'r', '<', 'B', 'u', 'f', 'f', 'e', 'r', 'A', 'n', 'd', 'M', 'e', 'm', 'o', 'r', 'y', '>', '&', ' ', 'U', 'n', 'i', 'f', 'o', 'r', 'm', 'B', 'u', 'f', 'f', 'e', 'r', 's', ',', 'i', 'n', 't', ' ', 'U', 'n', 'i', 'f', 'o', 'r', 'm', 'D', 'a', 't', 'a', 'S', 'i', 'z', 'e', ',', 'b', 'o', 'o', 'l', ' ', 'D', 'e', 'p', 't', 'h', 'E', 'n', 'a', 'b', 'l', 'e', 'd', ')']
+['G', 'r', 'a', 'p', 'h', 'i', 'c', 's', 'P', 'i', 'p', 'e', 'l', 'i', 'n', 'e', ':', ':', 'G', 'r', 'a', 'p', 'h', 'i', 'c', 's', 'P', 'i', 'p', 'e', 'l', 'i', 'n', 'e', '(', 'V', 'k', 'D', 'e', 'v', 'i', 'c', 'e', ' ', 'D', 'e', 'v', 'i', 'c', 'e', ',', ' ', 'G', 'L', 'F', 'W', 'w', 'i', 'n', 'd', 'o', 'w', '*', ' ', 'p', 'W', 'i', 'n', 'd', 'o', 'w', ',', ' ', 'V', 'k', 'R', 'e', 'n', 'd', 'e', 'r', 'P', 'a', 's', 's', ' ', 'R', 'e', 'n', 'd', 'e', 'r', 'P', 'a', 's', 's', ',', 'V', 'k', 'S', 'h', 'a', 'd', 'e', 'r', 'M', 'o', 'd', 'u', 'l', 'e', ' ', 'v', 's', ',', ' ', 'V', 'k', 'S', 'h', 'a', 'd', 'e', 'r', 'M', 'o', 'd', 'u', 'l', 'e', ' ', 'f', 's', ',', 'c', 'o', 'n', 's', 't', ' ', 'S', 'i', 'm', 'p', 'l', 'e', 'M', 'e', 's', 'h', '*', ' ', 'p', 'M', 'e', 's', 'h', ',', 'i', 'n', 't', ' ', 'N', 'u', 'm', 'I', 'm', 'a', 'g', 'e', 's', ',', 's', 't', 'd', ':', ':', 'v', 'e', 'c', 't', 'o', 'r', '<', 'B', 'u', 'f', 'f', 'e', 'r', 'A', 'n', 'd', 'M', 'e', 'm', 'o', 'r', 'y', '>', '&', ' ', 'U', 'n', 'i', 'f', 'o', 'r', 'm', 'B', 'u', 'f', 'f', 'e', 'r', 's', ',', 'i', 'n', 't', ' ', 'U', 'n', 'i', 'f', 'o', 'r', 'm', 'D', 'a', 't', 'a', 'S', 'i', 'z', 'e', ',', 'b', 'o', 'o', 'l', ' ', 'D', 'e', 'p', 't', 'h', 'E', 'n', 'a', 'b', 'l', 'e', 'd', ')']
 
-namespace OgldevVK {GraphicsPipeline::GraphicsPipeline(VkDevice Device, GLFWwindow* pWindow, VkRenderPass RenderPass,VkShaderModule vs, VkShaderModule fs,const SimpleMesh* pMesh,int NumImages,std::vector<BufferAndMemory>& UniformBuffers,int UniformDataSize,bool DepthEnabled)
+GraphicsPipeline::GraphicsPipeline(VkDevice Device, GLFWwindow* pWindow, VkRenderPass RenderPass,VkShaderModule vs, VkShaderModule fs,const SimpleMesh* pMesh,int NumImages,std::vector<BufferAndMemory>& UniformBuffers,int UniformDataSize,bool DepthEnabled)
 
-namespace OgldevVK {GraphicsPipeline::GraphicsPipeline(VkDevice Device, GLFWwindow* pWindow, VkRenderPass RenderPass, VkShaderModule vs, VkShaderModule fs, const SimpleMesh* pMesh, int NumImages, std::vector<BufferAndMemory>& UniformBuffers, int UniformDataSize, bool DepthEnabled)
+GraphicsPipeline::GraphicsPipeline(VkDevice Device, GLFWwindow* pWindow, VkRenderPass RenderPass, VkShaderModule vs, VkShaderModule fs, const SimpleMesh* pMesh, int NumImages, std::vector<BufferAndMemory>& UniformBuffers, int UniformDataSize, bool DepthEnabled)
 
-namespace OgldevVK {GraphicsPipeline::GraphicsPipeline(
+GraphicsPipeline::GraphicsPipeline(
 	  VkDevice Device, GLFWwindow* pWindow, VkRenderPass RenderPass, VkShaderModule vs, VkShaderModule fs, const SimpleMesh* pMesh, int NumImages, std::vector<BufferAndMemory>& UniformBuffers, int UniformDataSize, bool DepthEnabled)
 
-namespace OgldevVK {GraphicsPipeline::GraphicsPipeline(
+GraphicsPipeline::GraphicsPipeline(
 	  VkDevice Device
 	 GLFWwindow* pWindow
 	 VkRenderPass RenderPass
@@ -96,7 +73,7 @@ namespace OgldevVK {GraphicsPipeline::GraphicsPipeline(
 	 int UniformDataSize
 	 bool DepthEnabled)
 
-namespace OgldevVK {GraphicsPipeline::GraphicsPipeline(
+GraphicsPipeline::GraphicsPipeline(
 	  VkDevice Device
 	, GLFWwindow* pWindow
 	, VkRenderPass RenderPass
@@ -108,7 +85,7 @@ namespace OgldevVK {GraphicsPipeline::GraphicsPipeline(
 	, int UniformDataSize
 	, bool DepthEnabled)
 
-namespace OgldevVK {GraphicsPipeline::GraphicsPipeline(
+GraphicsPipeline::GraphicsPipeline(
 	  VkDevice Device
 	, GLFWwindow* pWindow
 	, VkRenderPass RenderPass
@@ -121,38 +98,18 @@ namespace OgldevVK {GraphicsPipeline::GraphicsPipeline(
 	, bool DepthEnabled
 )
 
-
-functionDeclarationString
-GraphicsPipeline::~GraphicsPipeline()
-{
-
-GraphicsPipeline::~GraphicsPipeline() {
-
-['GraphicsPipeline::~GraphicsPipeline()', '{']
-
-GraphicsPipeline::~GraphicsPipeline()
-{
-
-['G', 'r', 'a', 'p', 'h', 'i', 'c', 's', 'P', 'i', 'p', 'e', 'l', 'i', 'n', 'e', ':', ':', '~', 'G', 'r', 'a', 'p', 'h', 'i', 'c', 's', 'P', 'i', 'p', 'e', 'l', 'i', 'n', 'e', '(', ')', '{']
-
-['G', 'r', 'a', 'p', 'h', 'i', 'c', 's', 'P', 'i', 'p', 'e', 'l', 'i', 'n', 'e', ':', ':', '~', 'G', 'r', 'a', 'p', 'h', 'i', 'c', 's', 'P', 'i', 'p', 'e', 'l', 'i', 'n', 'e', '(', ')', '{']
-
-GraphicsPipeline::~GraphicsPipeline(){
-
-GraphicsPipeline::~GraphicsPipeline(){
-
-GraphicsPipeline::~GraphicsPipeline(
-	  ){
-
-GraphicsPipeline::~GraphicsPipeline(
-	  ){
-
-GraphicsPipeline::~GraphicsPipeline(
-	  ){
-
-GraphicsPipeline::~GraphicsPipeline(
-	  
-){
+GraphicsPipeline::GraphicsPipeline(
+	  VkDevice Device
+	, GLFWwindow* pWindow
+	, VkRenderPass RenderPass
+	, VkShaderModule vs
+	, VkShaderModule fs
+	, const SimpleMesh* pMesh
+	, int NumImages
+	, std::vector<BufferAndMemory>& UniformBuffers
+	, int UniformDataSize
+	, bool DepthEnabled
+)
 
 
 functionDeclarationString
@@ -184,6 +141,11 @@ void GraphicsPipeline::Bind(
 void GraphicsPipeline::Bind(
 	  VkCommandBuffer CmdBuf
 	, int ImageIndex){
+
+void GraphicsPipeline::Bind(
+	  VkCommandBuffer CmdBuf
+	, int ImageIndex
+){
 
 void GraphicsPipeline::Bind(
 	  VkCommandBuffer CmdBuf
@@ -238,6 +200,13 @@ void GraphicsPipeline::CreateDescriptorSets(
 	, int UniformDataSize
 )
 
+void GraphicsPipeline::CreateDescriptorSets(
+	  const SimpleMesh* pMesh
+	, int NumImages
+	, std::vector<BufferAndMemory>& UniformBuffers
+	, int UniformDataSize
+)
+
 
 functionDeclarationString
 void GraphicsPipeline::CreateDescriptorPool(int NumImages)
@@ -266,6 +235,10 @@ void GraphicsPipeline::CreateDescriptorPool(
 
 void GraphicsPipeline::CreateDescriptorPool(
 	  int NumImages){
+
+void GraphicsPipeline::CreateDescriptorPool(
+	  int NumImages
+){
 
 void GraphicsPipeline::CreateDescriptorPool(
 	  int NumImages
@@ -310,6 +283,12 @@ void GraphicsPipeline::CreateDescriptorSetLayout(
 	, VulkanTexture* pTex
 )
 
+void GraphicsPipeline::CreateDescriptorSetLayout(
+	  std::vector<BufferAndMemory>& UniformBuffers
+	, int UniformDataSize
+	, VulkanTexture* pTex
+)
+
 
 functionDeclarationString
 void GraphicsPipeline::AllocateDescriptorSets(int NumImages)
@@ -338,6 +317,10 @@ void GraphicsPipeline::AllocateDescriptorSets(
 
 void GraphicsPipeline::AllocateDescriptorSets(
 	  int NumImages){
+
+void GraphicsPipeline::AllocateDescriptorSets(
+	  int NumImages
+){
 
 void GraphicsPipeline::AllocateDescriptorSets(
 	  int NumImages
@@ -383,6 +366,13 @@ void GraphicsPipeline::UpdateDescriptorSets(
 	, int NumImages
 	, std::vector<BufferAndMemory>& UniformBuffers
 	, int UniformDataSize)
+
+void GraphicsPipeline::UpdateDescriptorSets(
+	  const SimpleMesh* pMesh
+	, int NumImages
+	, std::vector<BufferAndMemory>& UniformBuffers
+	, int UniformDataSize
+)
 
 void GraphicsPipeline::UpdateDescriptorSets(
 	  const SimpleMesh* pMesh

@@ -1,4 +1,5 @@
-
+import re
+import string
 
 DEBUG_MODE = True
 
@@ -9,11 +10,23 @@ alphaNumeric = lowerCase + upperCase + numeric
 
 cPlusPlusTypes = ["void", "bool", "char", "char8_t", "char16_t", "char32_t", "wchar_t", "int", "short", "long", "signed", "unsigned", "float", "double"]
 
+functionCommentBlockTemplate = "\
+//****************************************************************************************************\n\
+//\n\
+// Name:        \n\
+// Type:        \n\
+// Parameters:  \n\
+// Author:      \n\
+// Date:        \n\
+// Comments:    \n\
+//\n\
+//****************************************************************************************************\n\n"
 
-def newOne(txt):
-    x = txt.splitlines()
 
-    joined = " ".join(txt.splitlines())
+def newOne(textLine):
+    x = textLine.splitlines()
+
+    joined = " ".join(textLine.splitlines())
 
     print(joined)
     print()
@@ -42,7 +55,7 @@ def newOne(txt):
     print(newArray)
     print()
 
-    index = 0
+    # index = 0
 
     for index, element in enumerate(newArray):
         if (newArray[index] == ',') and (newArray[index + 1] != ' '):
@@ -52,15 +65,17 @@ def newOne(txt):
     print()
 
     for index, element in enumerate(newArray):
-        if (newArray[index] == '('):
-            newArray = newArray[:index] + "(\n\t  " + newArray[index + 1:]
+        if newArray.find("~") == -1:
+            if (newArray[index] == '('):
+                newArray = newArray[:index] + "(\n\t  " + newArray[index + 1:]
 
     print(newArray)
     print()
 
     for index, element in enumerate(newArray):
-        if (newArray[index] == ','):
-            newArray = newArray[:index] + "\n\t" + newArray[index + 1:]
+        if newArray.find("~") == -1:
+            if (newArray[index] == ','):
+                newArray = newArray[:index] + "\n\t" + newArray[index + 1:]
 
     print(newArray)
     print()
@@ -74,8 +89,73 @@ def newOne(txt):
     print(newArray)
     print()
 
-    closeParenthesis = newArray.find(')')
-    newArray = newArray[:closeParenthesis] + "\n" + newArray[closeParenthesis:] + "\n"
+    if newArray.find("~") == -1:
+        closeParenthesis = newArray.find(')')
+        newArray = newArray[:closeParenthesis] + "\n" + newArray[closeParenthesis:]
+
+    print(newArray)
+    print()
+
+    newArray += "\n"
+
+    print(newArray)
+    print()
+
+    firstSpace = newArray.find(" ")
+    firstParenthesis = newArray.find("(")
+
+    print(firstSpace)
+    print()
+
+    if firstSpace > firstParenthesis:
+        functionName = newArray[0:firstParenthesis]
+    else:
+        functionName = newArray[firstSpace + 1:firstParenthesis]
+
+    print(functionName)
+    print()
+
+    namePos = functionCommentBlockTemplate.find("Name:")
+    commentBlock = functionCommentBlockTemplate[:namePos + 13] + functionName + functionCommentBlockTemplate[namePos + 13:]
+
+    print(commentBlock)
+    print()
+
+    if newArray[0:firstSpace].find("~") != -1:
+        functionType = "Destructor"
+    elif firstSpace > firstParenthesis:
+        functionType = "Constructor"
+    else:
+        functionType = newArray[0:firstSpace]
+
+    typePos = commentBlock.find("Type:")
+    commentBlock = commentBlock[:typePos + 13] + functionType + commentBlock[typePos + 13:]
+
+    print(commentBlock)
+    print()
+
+    parameterList = newArray[firstParenthesis + 1:newArray.find(")") - 1]
+
+    print(parameterList)
+    print()
+
+    parameterList = parameterList.translate(str.maketrans(",", " "))
+
+    print(parameterList)
+    print()
+
+    parameterList = parameterList.replace("\n\t", "\n//            ")
+
+    print(parameterList)
+    print()
+
+    parameterPos = commentBlock.find("Parameters:")
+    commentBlock = commentBlock[:parameterPos + 13] + parameterList[17:] + commentBlock[parameterPos + 13:]
+
+    print(commentBlock)
+    print()
+
+    newArray = commentBlock + newArray
 
     print(newArray)
     print()
@@ -94,18 +174,18 @@ def parseFunctionDeclarationString(inputFile, outputFile):
                 line = file.readline()
                 if not line:
                     break
-                
-                if line.find("("):
-                    if line[0] in alphaNumeric or line.find("~") != -1:           # Found a function declaration, or constructor, or destructor
+                if line.find("(") != -1:
+                    if line.find("~") != -1:                # Found the destructor
+                        output.write(newOne(line)   )
+                    elif line[0] in alphaNumeric:           # Found a function declaration, or constructor
                         functionDeclarationString = line
                         while True:
-                            # functionDeclarationString += removeExtraSpaces(file.readline().strip()).strip()
                             functionDeclarationString += file.readline()
                             if DEBUG_MODE == True:
                                 print("functionDeclarationString")
                                 print(functionDeclarationString)
                             if functionDeclarationString.find(")") != -1:
-                                # output.write(formatFunctionDeclarationString(removeExtraSpaces(functionDeclarationString)))
+                                # output.write(functionCommentBlockTemplate)
                                 output.write(newOne(functionDeclarationString))
                                 break
 
@@ -119,11 +199,9 @@ def parseFunctionDeclarationString(inputFile, outputFile):
 def doStuff():
 
     inputFile = "./inputFiles/graphics_pipeline.cpp"
-    outputFile = "./outputFiles/graphics_pipeline.cpp"
+    outputFile = "./stage001/graphics_pipeline.cpp"
 
     parseFunctionDeclarationString(inputFile, outputFile)
-    
-    # print(formatFunctionDeclarationString(removeExtraSpaces(myString)))
 
 
 
